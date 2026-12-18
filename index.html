@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وثائقي | مهارات إنتاج فيديو بالذكاء الاصطناعي</title>
+<meta name="description" content="مهارات مجانية لإنتاج فيديوهات وثائقية بخرائط الأقمار الصناعية وشورتس وقصص بالذكاء الاصطناعي. حمّل المهارة وثبّتها عند وكيلك وابدأ.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#10161f; --card:#141c28; --card2:#182231;
+    --gold:#e8a93c; --gold2:#f5c86b; --text:#f2ead9; --muted:#a9b4c4;
+    --border:#26334a; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1a2436 0%,var(--bg) 60%);
+    color:var(--text);line-height:1.8;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+    background:rgba(10,14,20,.82);border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+  .nav img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  .nav .brand{font-size:1.35rem;font-weight:800;color:var(--gold2)}
+  .nav nav{margin-inline-start:auto;display:flex;gap:20px;font-size:.95rem;color:var(--muted)}
+  .nav nav a:hover{color:var(--gold2)}
+  .hero{text-align:center;padding:48px 0 30px}
+  .hero img.logo{width:min(640px,92vw);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin-top:26px;font-weight:800}
+  .hero h1 .gold{color:var(--gold2)}
+  .hero p{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:1.05rem}
+  section{padding:38px 0}
+  h2.sec{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+  p.sec-sub{color:var(--muted);margin-bottom:24px}
+  .featured{
+    background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--gold);border-radius:var(--radius);
+    display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;margin-bottom:26px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+  .featured .media img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+  .featured .body{padding:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card .media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .card .body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .badge{
+    display:inline-block;background:var(--gold);color:#1a1206;font-weight:800;
+    font-size:.78rem;padding:2px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .badge.soft{background:#22314a;color:var(--gold2)}
+  h3{font-size:1.25rem;font-weight:800;margin-bottom:4px}
+  .en{color:var(--muted);font-size:.85rem;direction:ltr;text-align:right;margin-bottom:10px}
+  .desc{color:#d8dee9;font-size:.97rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tags span{border:1px solid var(--border);color:var(--muted);font-size:.78rem;padding:1px 10px;border-radius:999px}
+  .req{font-size:.88rem;color:var(--muted);margin-bottom:18px}
+  .req b{color:var(--text)}
+  .spacer{flex:1}
+  .dl{
+    display:block;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));
+    color:#1a1206;font-weight:800;font-size:1.02rem;padding:13px 18px;border-radius:12px;
+    transition:transform .15s ease,filter .15s ease;
+  }
+  .dl:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .meta{text-align:center;color:var(--muted);font-size:.82rem;margin-top:9px;direction:ltr}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .step .num{
+    width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a1206;
+    font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .step h3{font-size:1.1rem}
+  .step p{color:var(--muted);font-size:.95rem}
+  .cmd{
+    margin-top:22px;background:#0d1420;border:1px dashed var(--gold);border-radius:14px;
+    padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  }
+  .cmd code{font-size:1rem;color:var(--gold2)}
+  .copy{
+    background:var(--gold);color:#1a1206;border:0;font-weight:800;cursor:pointer;
+    padding:10px 22px;border-radius:10px;font-family:inherit;font-size:.95rem;
+  }
+  .copy:hover{filter:brightness(1.08)}
+  details{
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:16px 20px;margin-bottom:12px;
+  }
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+  footer{border-top:1px solid var(--border);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .gold{color:var(--gold2);font-weight:700}
+  @media (max-width:760px){
+    .featured{grid-template-columns:1fr}
+    .nav nav{display:none}
+    .hero{padding-top:30px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="assets/favicon.png" alt="شعار وثائقي">
+    <span class="brand">وثائقي</span>
+    <nav>
+      <a href="#skills">المهارات</a>
+      <a href="#install">التثبيت</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <img class="logo" src="assets/logo.png" alt="وثائقي — شعار زر تشغيل ذهبي وكرة أرضية وبكرة فيلم">
+  <h1>اصنع فيديوهاتك بمهارات <span class="gold">جاهزة ومجانية</span></h1>
+  <p>مهارات إنتاج فيديو بالذكاء الاصطناعي من تجربة حقيقية: وثائقيات بخرائط الأقمار الصناعية، شورتس إسلامية، قصص «ماذا لو…؟»، وقصص ثلاثية الأبعاد. حمّل المهارة، ثبّتها عند وكيلك، وابدأ أول فيديو.</p>
+</div>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec">المهارات المجانية</h2>
+    <p class="sec-sub">كل مهارة ملف ZIP واحد. آخر تحديث: 18 ديسمبر 2026.</p>
+
+    <!-- المهارة المميزة -->
+    <article class="featured">
+      <div class="media"><img src="assets/documentary-satellite.jpg" alt="معاينة مهارة وثائقي بخرائط الأقمار الصناعية"></div>
+      <div class="body">
+        <span class="badge">المهارة الأساسية · الإصدار 2.0</span>
+        <h3>وثائقي بخرائط الأقمار الصناعية</h3>
+        <div class="en">Documentary Satellite</div>
+        <p class="desc">فيديوهات وثائقية تاريخ وجيوسياسة بدون مقدّم، بأسلوب خرائط الأقمار الصناعية: حدود تاريخية تتغير سنة بعد سنة، أسهم متوهجة، عدّادات كبيرة، كابشن عربي محروق موقّت على فواصل الصمت، وحزمة نشر كاملة. 16:9 يوتيوب، 5–8 دقائق.</p>
+        <div class="tags"><span>وثائقي</span><span>تاريخ</span><span>خرائط</span><span>أقمار صناعية</span><span>يوتيوب</span></div>
+        <p class="req"><b>المتطلبات:</b> وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود، Python مع Pillow وffmpeg، خطوط عربية، إنترنت لصور NASA والحدود المفتوحة، وأداة صوت للتعليق.</p>
+        <a class="dl" href="skills/documentary-satellite.zip" download>⬇ حمّل مجانًا ZIP</a>
+        <div class="meta">documentary-satellite.zip · 22KB · v2.0</div>
+      </div>
+    </article>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="media"><img src="assets/islamic-animated-shorts.jpg" alt="معاينة مهارة شورتس إسلامية متحركة"></div>
+        <div class="body">
+          <span class="badge soft">9:16 · شورتس</span>
+          <h3>شورتس إسلامية متحركة</h3>
+          <div class="en">Islamic Animated Shorts</div>
+          <p class="desc">فيديوهات تذكير إسلامية عمودية 9:16 متحركة بأسلوب الليل والفانوس وشخصيات بلا وجوه، من فكرة أو آية أو حديث، مع تحقق من المصادر وعرض السورة ورقم الآية ومصدر الحديث ودرجته على الشاشة، وكابشن وآهات بدون موسيقى.</p>
+          <div class="tags"><span>إسلامي</span><span>شورتس</span><span>قرآن</span><span>حديث</span><span>ريلز</span></div>
+          <p class="req"><b>المتطلبات:</b> وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود، Node.js وffmpeg، إنترنت للتحقق من الآيات والأحاديث، وأداة صوت للتعليق.</p>
+          <div class="spacer"></div>
+          <a class="dl" href="skills/islamic-animated-shorts.zip" download>⬇ حمّل مجانًا ZIP</a>
+          <div class="meta">islamic-animated-shorts.zip · 1.3MB</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="assets/khaam-whatif.jpg" alt="معاينة مهارة ماذا لو خام"></div>
+        <div class="body">
+          <span class="badge soft">16:9 · قصص</span>
+          <h3>ماذا لو خام</h3>
+          <div class="en">Khaam WhatIf</div>
+          <p class="desc">أفلام قصص «ماذا لو…؟» كرتونية 16:9 مرسومة ومحركة بالكود: البطل «أنت» بهودي أحمر، قاعدة تغيّر العالم، سرد بصيغة المخاطب بلهجتك، كابشن كلمة بكلمة وموسيقى خفيفة. قصير 1–3 دقائق أو طويل 8–12 دقيقة.</p>
+          <div class="tags"><span>ماذا لو</span><span>قصص</span><span>كرتون</span><span>يوتيوب</span></div>
+          <p class="req"><b>المتطلبات:</b> وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود، Node.js وffmpeg ومتصفح للرندر، وأداة صوت للسرد.</p>
+          <div class="spacer"></div>
+          <a class="dl" href="skills/khaam-whatif.zip" download>⬇ حمّل مجانًا ZIP</a>
+          <div class="meta">khaam-whatif.zip · 540KB</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media"><img src="assets/maven-3d.jpg" alt="معاينة مهارة مافن ثلاثي الأبعاد"></div>
+        <div class="body">
+          <span class="badge soft">9:16 · ثلاثي الأبعاد</span>
+          <h3>مافن ثلاثي الأبعاد</h3>
+          <div class="en">Maven 3D</div>
+          <p class="desc">قصص شورتس عمودية 9:16 بأسلوب أفاتار بلوكي ثلاثي الأبعاد «في هذا العالم…» بالعربية أو الإنجليزية: محرك three.js، كابشن كلمة بكلمة، مؤثرات صوتية حقيقية، وصوت نهائي ‎-14 LUFS.</p>
+          <div class="tags"><span>قصص</span><span>ثلاثي الأبعاد</span><span>شورتس</span><span>في هذا العالم</span></div>
+          <p class="req"><b>المتطلبات:</b> وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود، Node.js وPython وffmpeg ومتصفح للرندر؛ الرندر ثلاثي الأبعاد يحتاج جهازًا قويًا أو صبرًا على الرندر البطيء.</p>
+          <div class="spacer"></div>
+          <a class="dl" href="skills/maven-3d.zip" download>⬇ حمّل مجانًا ZIP</a>
+          <div class="meta">maven-3d.zip · 2.5MB</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 class="sec">ثبّت المهارة في ثلاث خطوات</h2>
+    <p class="sec-sub">يشتغل على ويندوز وماك ولينكس، مع أي وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">١</div>
+        <h3>حمّل وفك الضغط</h3>
+        <p>حمّل ملف ZIP للمهارة من البطاقة فوق، وفك ضغطه في مجلد مهارات وكيلك.</p>
+      </div>
+      <div class="step">
+        <div class="num">٢</div>
+        <h3>ثبّت الأدوات</h3>
+        <p>افتح مجلد المهارة عند وكيلك واطلب منه التجهيز، وهو يثبّت كل ما تحتاجه المهارة.</p>
+      </div>
+      <div class="step">
+        <div class="num">٣</div>
+        <h3>اطلب الفيديو</h3>
+        <p>الصق فكرتك أو السكربت واذكر اسم المهارة، واختر من القوائم المرقمة حتى يقول لك: جاهز للإنتاج.</p>
+      </div>
+    </div>
+    <div class="cmd">
+      <code id="cmdText">ثبّت هذه المهارة واعمل بها في كل فيديو وثائقي</code>
+      <button class="copy" id="copyBtn" type="button">انسخ الأمر</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">أسئلة شائعة</h2>
+    <p class="sec-sub">إجابات سريعة قبل ما تبدأ.</p>
+    <details>
+      <summary>هل المهارات مجانية فعلًا؟</summary>
+      <p>نعم، كل المهارات في هذه الصفحة مجانية للتنزيل والاستخدام في فيديوهاتك.</p>
+    </details>
+    <details>
+      <summary>ما الذي أحتاجه لتشغيل مهارة؟</summary>
+      <p>وكيل ذكاء اصطناعي يدعم المهارات وتنفيذ الكود على جهازك، والأدوات المذكورة في بطاقة كل مهارة (غالبًا Python أو Node.js مع ffmpeg). التعليق الصوتي تولّده بأداتك المفضلة وترفعه للوكيل.</p>
+    </details>
+    <details>
+      <summary>هل أحتاج برنامج مونتاج؟</summary>
+      <p>لا. المهارة تعلّم الوكيل أسلوب الفيديو كاملًا: بحث وسكربت ومشاهد وكابشن وموسيقى وحزمة نشر، ويرندر الفيديو النهائي بالكود.</p>
+    </details>
+    <details>
+      <summary>هل يضمن الذكاء الاصطناعي نجاح قناتي؟</summary>
+      <p>لا. المهارة تختصر وقت التنفيذ، لكن اختيار الموضوع ومراجعة الحقائق والمصادر قبل النشر مسؤوليتك. راجع كل معلومة، ولا تنشر ما لم تتحقق منه.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="gold">وثائقي</span> — مهارات إنتاج فيديو بالذكاء الاصطناعي، مجانًا للمشاهدين.<br>
+    خرائط الأقمار من NASA Blue Marble، والحدود من Natural Earth وhistorical-basemaps، مع نسبة الفضل لأصحابها.
+  </div>
+</footer>
+
+<script>
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var text = document.getElementById('cmdText').textContent;
+  var btn = this;
+  function done(){ btn.textContent = 'تم النسخ ✓'; setTimeout(function(){ btn.textContent = 'انسخ الأمر'; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
